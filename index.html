@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2204-A Proje Portföyü</title>
+<meta name="description" content="TÜBİTAK 2204-A 2026–2027 projeleri: proje özellikleri, yapay zekâ ile hesaplanan öğrenci ihtiyaçları ve öğrenci–proje eşleştirme.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232457d6'/%3E%3Cpath d='M9 21l5-10 4 7 2-3 3 6' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f6f6f3;--surface:#ffffff;--surface-2:#efefea;--text:#1c1c1a;--muted:#5e5e58;--border:#e0dfd9;
+  --accent:#2457d6;--accent-soft:#e3ebfc;--accent-ink:#ffffff;
+  --ok:#1d7f46;--ok-soft:#e1f3e8;--warn:#9a5b00;--warn-soft:#fbeed8;--danger:#b3261e;--danger-soft:#fbe3e1;
+  --h1:#dde7fb;--h2:#93b2ee;--h3:#2457d6;
+  --c-yazilim:#2457d6;--c-tasarim:#c2410c;--c-fizik:#7c3aed;--c-cografya:#15803d;--c-turkce:#be185d;
+  --kA:#2457d6;--kB:#0e7490;--kC:#c2410c;--kD:#7c3aed;--kE:#a16207;--kF:#be185d;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.05);
+  --radius:14px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121211;--surface:#1b1b1a;--surface-2:#252523;--text:#ecebe7;--muted:#a4a39d;--border:#33332f;
+  --accent:#7ea4ff;--accent-soft:#1f2b47;--accent-ink:#0c1530;
+  --ok:#5fd08f;--ok-soft:#173225;--warn:#f0b357;--warn-soft:#3a2a10;--danger:#ff8a80;--danger-soft:#3d1a18;
+  --h1:#1f2b47;--h2:#3a5aa6;--h3:#7ea4ff;
+  --c-yazilim:#7ea4ff;--c-tasarim:#fb923c;--c-fizik:#b794f6;--c-cografya:#4ade80;--c-turkce:#f472b6;
+  --kA:#7ea4ff;--kB:#22d3ee;--kC:#fb923c;--kD:#b794f6;--kE:#facc15;--kF:#f472b6;
+  --shadow:0 1px 2px rgba(0,0,0,.4);
+}}
+:root[data-theme="dark"]{
+  --bg:#121211;--surface:#1b1b1a;--surface-2:#252523;--text:#ecebe7;--muted:#a4a39d;--border:#33332f;
+  --accent:#7ea4ff;--accent-soft:#1f2b47;--accent-ink:#0c1530;
+  --ok:#5fd08f;--ok-soft:#173225;--warn:#f0b357;--warn-soft:#3a2a10;--danger:#ff8a80;--danger-soft:#3d1a18;
+  --h1:#1f2b47;--h2:#3a5aa6;--h3:#7ea4ff;
+  --c-yazilim:#7ea4ff;--c-tasarim:#fb923c;--c-fizik:#b794f6;--c-cografya:#4ade80;--c-turkce:#f472b6;
+  --kA:#7ea4ff;--kB:#22d3ee;--kC:#fb923c;--kD:#b794f6;--kE:#facc15;--kF:#f472b6;
+  --shadow:0 1px 2px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header.top{padding:28px 0 8px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font-size:clamp(24px,4vw,34px);line-height:1.15;margin:6px 0 8px;letter-spacing:-.01em}
+.lede{color:var(--muted);max-width:760px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:20px 0 6px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:13px}
+nav.tabs{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);margin-top:14px}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.tabs button{appearance:none;border:0;background:none;color:var(--muted);font:inherit;font-weight:600;padding:12px 12px;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{color:var(--text);border-bottom-color:var(--accent)}
+nav.tabs .spacer{flex:1}
+.iconbtn{appearance:none;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;width:34px;height:34px;margin:6px 0;cursor:pointer;flex:none}
+main{padding:22px 0 60px}
+section[hidden]{display:none}
+h2{font-size:20px;margin:0 0 4px}
+h3{font-size:16px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 16px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.chip{appearance:none;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+input[type=search],input[type=text],select,textarea{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 10px;min-width:0}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.grow{flex:1 1 220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+@media (max-width:520px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;min-width:0}
+.card .kod{font-weight:800;font-size:13px;letter-spacing:.03em}
+.card h3{font-size:16px;line-height:1.3}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600;background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+.badge.warn{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.badge.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.alan-Yazılım{color:var(--c-yazilim)}.alan-Teknolojik{color:var(--c-tasarim)}.alan-Fizik{color:var(--c-fizik)}.alan-Coğrafya{color:var(--c-cografya)}.alan-Türk{color:var(--c-turkce)}
+.mini-skills{display:flex;flex-wrap:wrap;gap:4px}
+.mini-skills span{font-size:12px;padding:1px 7px;border-radius:6px;background:var(--accent-soft);color:var(--text)}
+.card .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:8px;flex-wrap:wrap}
+.btn{appearance:none;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:10px;padding:8px 12px;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.small{padding:5px 9px;font-size:13px;border-radius:8px}
+.btn.danger{color:var(--danger)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.team-dots{display:flex;gap:4px;align-items:center;font-size:12px;color:var(--muted)}
+.slot{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--muted)}
+.slot.on{background:var(--ok);border-color:var(--ok)}
+.notice{border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:12px 14px;margin:0 0 16px;font-size:14px}
+.notice.warn{background:var(--warn-soft);border-color:transparent}
+.notice strong{display:block;margin-bottom:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:860px){.two{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);min-width:0}
+.panel+.panel{margin-top:14px}
+.bars{display:flex;flex-direction:column;gap:8px}
+.barrow{display:grid;grid-template-columns:minmax(120px,210px) 1fr 34px;gap:10px;align-items:center;font-size:14px}
+.bartrack{height:12px;background:var(--surface-2);border-radius:6px;overflow:hidden}
+.barfill{height:100%;border-radius:6px;background:var(--accent)}
+.barrow .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 8px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}
+table.heat th.rot{text-align:center}
+table.heat td.h{text-align:center;font-weight:700;font-variant-numeric:tabular-nums;min-width:44px;border-left:2px solid var(--surface)}
+.h0{color:transparent}.h1{background:var(--h1)}.h2{background:var(--h2)}.h3{background:var(--h3);color:#fff}
+:root[data-theme="dark"] .h3{color:#0c1530}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .h3{color:#0c1530}}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px;align-items:center}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:4px;border:1px solid var(--border)}
+.kat{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700}
+.kat::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--k)}
+.role{border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--surface-2)}
+.role .kat{margin-bottom:4px}
+.role b{display:block}
+.role p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.roles{grid-template-columns:1fr}}
+ul.clean{margin:0;padding-left:18px}
+ul.clean li{margin:3px 0}
+dialog{border:0;border-radius:18px;padding:0;max-width:860px;width:calc(100% - 24px);background:var(--surface);color:var(--text);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(10,10,10,.45)}
+.dlg-head{position:sticky;top:0;background:var(--surface);padding:18px 20px 12px;border-bottom:1px solid var(--border);display:flex;gap:12px;align-items:flex-start;z-index:1}
+.dlg-head h2{font-size:19px;line-height:1.25}
+.dlg-body{padding:16px 20px 22px;display:flex;flex-direction:column;gap:18px}
+.dlg-body h4{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.fact{background:var(--surface-2);border-radius:10px;padding:8px 10px;font-size:13px}
+.fact span{display:block;color:var(--muted);font-size:12px}
+.skillbars{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}
+@media (max-width:560px){.skillbars{grid-template-columns:1fr}}
+.sk{display:grid;grid-template-columns:1fr 84px;gap:8px;align-items:center;font-size:13px}
+.pips{display:flex;gap:3px}
+.pips i{flex:1;height:8px;border-radius:3px;background:var(--surface-2);border:1px solid var(--border)}
+.pips i.on{background:var(--accent);border-color:var(--accent)}
+.question{border-left:3px solid var(--accent);padding:6px 12px;background:var(--accent-soft);border-radius:0 10px 10px 0;font-size:14px}
+.form-grid{display:grid;grid-template-columns:1fr 120px;gap:10px}
+.skills-form{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px 14px;margin:10px 0}
+.skills-form label{display:grid;grid-template-columns:1fr 116px;gap:8px;align-items:center;font-size:13px}
+.skills-form select{padding:5px 6px;font-size:13px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);font-weight:600}
+label.f > *{color:var(--text);font-weight:400}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--surface)}
+.item-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.item-head b{font-size:15px}
+.match{display:flex;flex-direction:column;gap:5px;margin-top:8px}
+.m{display:grid;grid-template-columns:1fr 46px;gap:8px;align-items:center;font-size:13px}
+.m .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pct{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.meter{height:6px;background:var(--surface-2);border-radius:4px;overflow:hidden;grid-column:1/-1}
+.meter i{display:block;height:100%;background:var(--ok);border-radius:4px}
+.empty{color:var(--muted);font-size:14px;padding:14px;border:1px dashed var(--border);border-radius:12px;text-align:center}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.bcard{border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--surface);display:flex;flex-direction:column;gap:8px}
+.member{display:flex;justify-content:space-between;gap:8px;align-items:center;background:var(--surface-2);border-radius:8px;padding:6px 8px;font-size:13px}
+.member small{display:block;color:var(--muted)}
+.member.empty-slot{background:none;border:1px dashed var(--border);color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;max-width:calc(100% - 32px)}
+.toast.show{opacity:1}
+footer{border-top:1px solid var(--border);padding:18px 0 30px;color:var(--muted);font-size:13px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+@media print{nav.tabs,.toolbar,.btn,.iconbtn,footer{display:none!important}body{background:#fff}section[hidden]{display:block!important}.card,.panel{box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">TÜBİTAK 2204-A Lise Öğrencileri Araştırma Projeleri · 2026–2027</div>
+    <h1>Proje Portföyü ve Öğrenci Eşleştirme</h1>
+    <p class="lede">15 projenin ne yaptığı, öne çıkan özellikleri, her projenin hangi tür öğrenciye ihtiyaç duyduğu ve hangi öğrencinin hangi projede çalışacağının kaydı.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Bölümler">
+  <div class="wrap" role="tablist">
+    <button role="tab" data-tab="projeler" aria-selected="true">Projeler</button>
+    <button role="tab" data-tab="ihtiyac" aria-selected="false">Öğrenci İhtiyacı</button>
+    <button role="tab" data-tab="kayit" aria-selected="false">Öğrenci Kaydı & Eşleştirme</button>
+    <span class="spacer"></span>
+    <button class="iconbtn" id="themeBtn" title="Tema değiştir" aria-label="Tema değiştir">◐</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- PROJELER -->
+  <section id="tab-projeler">
+    <div class="toolbar">
+      <input type="search" id="q" class="grow" placeholder="Projelerde ara (ör. yapay zekâ, 3B, çay, kütüphane)" aria-label="Projelerde ara">
+      <div class="row" id="alanFiltre"></div>
+    </div>
+    <div class="grid" id="projeGrid"></div>
+  </section>
+
+  <!-- İHTİYAÇ -->
+  <section id="tab-ihtiyac" hidden>
+    <h2>Hangi tür öğrencilere ihtiyacım var?</h2>
+    <p class="sub">Her proje raporu okunup gereken beceriler 0–3 arası puanlandı ve projeler 2 kişilik ekip rollerine bölündü (2204-A’da bir proje en fazla 2 öğrenciyle yürütülür). Aşağıdaki sayılar bu puanlardan otomatik hesaplanır.</p>
+    <div class="two">
+      <div class="panel">
+        <h3>Toplam öğrenci ihtiyacı (profil türüne göre)</h3>
+        <p class="small muted" id="kontenjanNot"></p>
+        <div class="bars" id="katBars"></div>
+      </div>
+      <div class="panel">
+        <h3>En çok aranan beceriler</h3>
+        <p class="small muted">15 projedeki beceri puanlarının toplamı. Uzun çubuk, o beceriye daha çok projede ihtiyaç olduğunu gösterir.</p>
+        <div class="bars" id="skillBars"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Proje × beceri ihtiyaç haritası</h3>
+      <p class="small muted">Koyu hücreler o projede o becerinin çok önemli olduğunu gösterir. Satıra tıklayınca proje detayı açılır.</p>
+      <div class="scroll"><table class="heat" id="heat"></table></div>
+      <div class="legend"><span><i class="h1"></i>1 · faydalı</span><span><i class="h2"></i>2 · önemli</span><span><i class="h3"></i>3 · çok önemli</span><span>boş · gerekmez</span></div>
+    </div>
+    <div class="panel">
+      <h3>Projelere göre ideal ekip</h3>
+      <div class="scroll"><table id="ekipTablo"></table></div>
+    </div>
+  </section>
+
+  <!-- KAYIT -->
+  <section id="tab-kayit" hidden>
+    <div class="notice">
+      <strong>Kayıtlar nerede saklanıyor?</strong>
+      Öğrenci adları ve atamalar yalnızca bu tarayıcıda saklanır; GitHub’a veya başka bir sunucuya gönderilmez. Başka bilgisayarda kullanmak ya da yedeklemek için “Yedek indir (JSON)” ile dosyayı alıp diğer cihazda “Yedek yükle” ile açın.
+    </div>
+    <div class="two">
+      <div class="panel">
+        <h3 id="formBaslik">Öğrenci ekle</h3>
+        <p class="small muted">Beceri seviyelerini öğrenciyle konuşarak ya da gözlemlerinize göre seçin. Eşleştirme bu seviyelere göre hesaplanır.</p>
+        <form id="ogrForm" autocomplete="off">
+          <input type="hidden" id="ogrId">
+          <div class="form-grid">
+            <label class="f">Ad Soyad<input type="text" id="ogrAd" required maxlength="80" placeholder="Öğrencinin adı"></label>
+            <label class="f">Sınıf<select id="ogrSinif"><option>9</option><option>10</option><option selected>11</option><option>12</option></select></label>
+          </div>
+          <div class="skills-form" id="skillsForm"></div>
+          <label class="f">Not (isteğe bağlı)<textarea id="ogrNot" rows="2" maxlength="300" placeholder="İlgi alanları, güçlü yönleri…"></textarea></label>
+          <div class="row" style="margin-top:10px">
+            <button class="btn primary" type="submit" id="ogrKaydet">Öğrenciyi kaydet</button>
+            <button class="btn" type="button" id="ogrIptal" hidden>Düzenlemeyi iptal et</button>
+          </div>
+        </form>
+      </div>
+      <div class="panel">
+        <h3>Öğrenciyi projeye ata</h3>
+        <div class="list" style="gap:10px">
+          <label class="f">Öğrenci<select id="atOgr"></select></label>
+          <label class="f">Proje<select id="atProje"></select></label>
+          <label class="f">Rol<select id="atRol"></select></label>
+          <div id="atOneri" class="small"></div>
+          <div class="row"><button class="btn primary" id="atBtn" type="button">Kaydet</button></div>
+        </div>
+        <hr style="border:0;border-top:1px solid var(--border);margin:16px 0">
+        <h3>Bu proje için en uygun adaylar</h3>
+        <p class="small muted">Seçili projeye, ekipte zaten olan öğrenciyi de hesaba katarak en iyi tamamlayan öğrenciler.</p>
+        <div id="adaylar" class="list"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="item-head"><h3>Öğrenciler ve önerilen projeler</h3><span class="small muted" id="ogrSayi"></span></div>
+      <div id="ogrListe" class="list" style="margin-top:8px"></div>
+    </div>
+
+    <div class="panel">
+      <div class="item-head">
+        <h3>Proje ekipleri</h3>
+        <div class="row">
+          <button class="btn small" id="csvBtn" type="button">Excel’e aktar (CSV)</button>
+          <button class="btn small" id="jsonBtn" type="button">Yedek indir (JSON)</button>
+          <label class="btn small" style="display:inline-block">Yedek yükle<input type="file" id="jsonIn" accept="application/json,.json" hidden></label>
+          <button class="btn small" type="button" onclick="window.print()">Yazdır</button>
+          <button class="btn small danger" id="temizleBtn" type="button">Tümünü sil</button>
+        </div>
+      </div>
+      <p class="small muted" id="ekipOzet"></p>
+      <div class="board" id="board"></div>
+    </div>
+  </section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <div class="dlg-head">
+    <div style="flex:1;min-width:0">
+      <div class="badges" id="dlgBadges"></div>
+      <h2 id="dlgTitle" style="margin-top:6px"></h2>
+    </div>
+    <button class="iconbtn" id="dlgClose" aria-label="Kapat">✕</button>
+  </div>
+  <div class="dlg-body" id="dlgBody"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer>
+  <div class="wrap">
+    Proje özetleri ve öğrenci ihtiyaç analizi, proje raporları okunarak yapay zekâ (Claude) ile hazırlanmıştır. Beceri puanları bir tahmindir; danışman öğretmenin değerlendirmesiyle birlikte kullanılmalıdır. Proje dosyalarının kendisi bu sitede yayımlanmaz.
+  </div>
+</footer>
+
+<script src="projeler.js"></script>
+<script>
+(function(){
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const P = PROJELER;
+  const byId = id => P.find(p => p.id === id);
+  const SEVIYE = ['Yok', 'Başlangıç', 'Orta', 'İyi'];
+  const MAX_EKIP = 2;
+  const alanClass = a => 'alan-' + a.split(' ')[0];
+
+  /* ---------- Tema ---------- */
+  const THEME_KEY = 'tb2204_tema';
+  function applyTheme(t){ if(t){document.documentElement.setAttribute('data-theme', t);} else {document.documentElement.removeAttribute('data-theme');} }
+  try { applyTheme(localStorage.getItem(THEME_KEY)); } catch(e) {}
+  $('#themeBtn').addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    applyTheme(next); try { localStorage.setItem(THEME_KEY, next); } catch(e) {}
+  });
+
+  /* ---------- Depolama ---------- */
+  const KEY = 'tb2204_kayit_v1';
+  let DB = { ogrenciler: [], atamalar: [] };
+  function load(){ try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && Array.isArray(d.ogrenciler)) DB = { ogrenciler: d.ogrenciler, atamalar: d.atamalar || [] }; } catch(e) {} }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch(e) { toast('Tarayıcı kaydı engelliyor; lütfen yedek indirin.'); } }
+  load();
+
+  function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2600); }
+
+  /* ---------- Eşleştirme (yapay zekâ ağırlıklarıyla) ---------- */
+  // Uyum: öğrencinin becerileri projenin istediği seviyeleri ne kadar karşılıyor (önemli beceriler daha ağır).
+  function uyum(skills, req){
+    let num = 0, den = 0;
+    for (const d of DIMS){ const r = req[d.k] || 0; if (!r) continue; num += Math.min(skills[d.k] || 0, r) * r; den += r * r; }
+    return den ? num / den : 0;
+  }
+  function birlestir(a, b){ const o = {}; for (const d of DIMS) o[d.k] = Math.max(a[d.k] || 0, b[d.k] || 0); return o; }
+  function bos(){ const o = {}; for (const d of DIMS) o[d.k] = 0; return o; }
+  function katUyum(skills, kat){ const ds = KAT[kat].dims; return ds.reduce((s, k) => s + (skills[k] || 0), 0) / (ds.length * 3); }
+  function ekip(pid){ return DB.atamalar.filter(a => a.proje === pid).map(a => ({ a, o: DB.ogrenciler.find(o => o.id === a.ogrenci) })).filter(x => x.o); }
+  function ekipBeceri(pid, haric){ return ekip(pid).filter(x => x.o.id !== haric).reduce((acc, x) => birlestir(acc, x.o.beceri), bos()); }
+  function enIyiRol(p, skills, alinmis){
+    const roller = p.roller.map((r, i) => ({ r, i, s: katUyum(skills, r.kat) }));
+    roller.sort((x, y) => (alinmis.includes(x.r.ad) - alinmis.includes(y.r.ad)) || (y.s - x.s));
+    return roller[0].r;
+  }
+  function pct(x){ return Math.round(x * 100); }
+  function ogrAtama(oid){ return DB.atamalar.filter(a => a.ogrenci === oid); }
+
+  /* ---------- Üst istatistikler ---------- */
+  function renderStats(){
+    const alanlar = {}; P.forEach(p => alanlar[p.alan] = (alanlar[p.alan] || 0) + 1);
+    const izinli = P.filter(p => p.izinGerekli).length;
+    const atanan = new Set(DB.atamalar.map(a => a.proje)).size;
+    const items = [
+      [P.length, 'proje'],
+      [Object.keys(alanlar).length, 'ana alan'],
+      [P.length * MAX_EKIP, 'öğrenci kontenjanı (en fazla)'],
+      [izinli, 'proje MEB/etik izni ister'],
+      [DB.ogrenciler.length, 'kayıtlı öğrenci'],
+      [atanan + ' / ' + P.length, 'projeye öğrenci atandı']
+    ];
+    $('#stats').innerHTML = items.map(([b, s]) => `<div class="stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  }
+
+  /* ---------- Projeler ---------- */
+  let aktifAlan = 'Tümü';
+  function renderFiltre(){
+    const alanlar = ['Tümü', ...new Set(P.map(p => p.alan))];
+    $('#alanFiltre').innerHTML = alanlar.map(a => {
+      const n = a === 'Tümü' ? P.length : P.filter(p => p.alan === a).length;
+      return `<button class="chip" data-alan="${esc(a)}" aria-pressed="${a === aktifAlan}">${esc(a)} · ${n}</button>`;
+    }).join('');
+  }
+  $('#alanFiltre').addEventListener('click', e => { const b = e.target.closest('[data-alan]'); if (!b) return; aktifAlan = b.dataset.alan; renderFiltre(); renderProjeler(); });
+  $('#q').addEventListener('input', renderProjeler);
+
+  function norm(s){ return s.toLocaleLowerCase('tr').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i'); }
+  function topSkills(p, n){ return DIMS.filter(d => p.req[d.k] >= 3).concat(DIMS.filter(d => p.req[d.k] === 2)).slice(0, n); }
+
+  function renderProjeler(){
+    const q = norm($('#q').value.trim());
+    const list = P.filter(p => (aktifAlan === 'Tümü' || p.alan === aktifAlan) && (!q || norm([p.kod, p.ad, p.alan, p.tema, p.ozet, p.teknoloji.join(' '), p.ozellikler.join(' ')].join(' ')).includes(q)));
+    if (!list.length){ $('#projeGrid').innerHTML = '<div class="empty">Aramaya uyan proje yok.</div>'; return; }
+    $('#projeGrid').innerHTML = list.map(p => {
+      const ek = ekip(p.id);
+      const slots = Array.from({ length: MAX_EKIP }, (_, i) => `<span class="slot ${i < ek.length ? 'on' : ''}"></span>`).join('');
+      return `<article class="card">
+        <div class="badges"><span class="badge ${alanClass(p.alan)}"><span class="dot"></span><span style="color:var(--text)">${esc(p.alan)}</span></span>${p.tema ? `<span class="badge">${esc(p.tema)}</span>` : ''}${p.izinGerekli ? '<span class="badge warn">İzin gerekli</span>' : ''}</div>
+        <div><div class="kod">${esc(p.kod)}</div><h3>${esc(p.ad)}</h3></div>
+        <p>${esc(p.ozet.split('. ').slice(0, 2).join('. ').replace(/\.?$/, '.'))}</p>
+        <div class="mini-skills" title="En önemli beceriler">${topSkills(p, 4).map(d => `<span>${esc(d.kisa)}</span>`).join('')}</div>
+        <div class="foot"><span class="team-dots">${slots}<span>${ek.length ? esc(ek.map(x => x.o.ad).join(', ')) : 'Öğrenci atanmadı'}</span></span><button class="btn small" data-open="${p.id}">Detay</button></div>
+      </article>`;
+    }).join('');
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) openProje(b.dataset.open); });
+
+  /* ---------- Detay penceresi ---------- */
+  const dlg = $('#dlg');
+  function openProje(id){
+    const p = byId(id); if (!p) return;
+    $('#dlgBadges').innerHTML = `<span class="kod" style="font-weight:800">${esc(p.kod)}</span><span class="badge ${alanClass(p.alan)}"><span class="dot"></span><span style="color:var(--text)">${esc(p.alan)}</span></span>${p.tema ? `<span class="badge">${esc(p.tema)}</span>` : ''}`;
+    $('#dlgTitle').textContent = p.ad;
+    const ek = ekip(p.id);
+    $('#dlgBody').innerHTML = `
+      <div><h4>Proje ne yapıyor?</h4><p style="margin:0">${esc(p.ozet)}</p></div>
+      <div class="question"><b>Araştırma sorusu:</b> ${esc(p.soru)}</div>
+      <div><h4>Öne çıkan özellikler</h4><ul class="clean">${p.ozellikler.map(o => `<li>${esc(o)}</li>`).join('')}</ul></div>
+      <div><h4>Kullanılan teknoloji ve malzeme</h4><div class="badges">${p.teknoloji.map(t => `<span class="badge">${esc(t)}</span>`).join('')}</div></div>
+      <div class="facts">
+        <div class="fact"><span>Durum</span>${esc(p.durum)}</div>
+        <div class="fact"><span>Süre</span>${esc(p.sure)}</div>
+        <div class="fact"><span>Önerilen sınıf</span>${esc(p.sinif)}</div>
+        <div class="fact"><span>Zorluk</span>${esc(ZORLUK[p.zorluk])}</div>
+        <div class="fact" style="grid-column:1/-1"><span>İzin / etik</span>${esc(p.izin)}</div>
+      </div>
+      <div><h4>İdeal ekip (2 öğrenci)</h4><div class="roles">${p.roller.map(r => `<div class="role"><span class="kat" style="--k:var(--k${r.kat})">${esc(KAT[r.kat].ad)}</span><b>${esc(r.ad)}</b><p>${esc(r.is)}</p></div>`).join('')}</div></div>
+      <div><h4>Aranan öğrenci özellikleri</h4><ul class="clean">${p.kisilik.map(k => `<li>${esc(k)}</li>`).join('')}</ul></div>
+      <div><h4>Beceri ihtiyacı</h4><div class="skillbars">${DIMS.map(d => `<div class="sk"><span>${esc(d.ad)}</span><span class="pips" aria-label="${p.req[d.k]} / 3">${[1,2,3].map(i => `<i class="${p.req[d.k] >= i ? 'on' : ''}"></i>`).join('')}</span></div>`).join('')}</div></div>
+      ${p.not ? `<div class="notice warn" style="margin:0"><strong>Not</strong>${esc(p.not)}</div>` : ''}
+      <div><h4>Bu projedeki öğrenciler</h4>${ek.length ? ek.map(x => `<div class="member" style="margin-bottom:6px"><span><b>${esc(x.o.ad)}</b> · ${esc(x.o.sinif)}. sınıf<small>${esc(x.a.rol)}</small></span><span class="pct">%${pct(uyum(x.o.beceri, p.req))}</span></div>`).join('') : '<p class="muted small" style="margin:0">Henüz öğrenci atanmadı.</p>'}
+        <div class="row" style="margin-top:8px"><button class="btn primary small" id="dlgAta" type="button">Bu projeye öğrenci ata</button></div></div>
+      <p class="small muted" style="margin:0">Kaynak dosya: ${esc(p.dosya)}</p>`;
+    $('#dlgAta').addEventListener('click', () => { dlg.close(); showTab('kayit'); $('#atProje').value = p.id; renderAtamaForm(); $('#atProje').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+  }
+  $('#dlgClose').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+  /* ---------- İhtiyaç analizi ---------- */
+  function renderIhtiyac(){
+    const katSay = {}; Object.keys(KAT).forEach(k => katSay[k] = 0);
+    P.forEach(p => p.roller.forEach(r => katSay[r.kat]++));
+    const toplam = Object.values(katSay).reduce((a, b) => a + b, 0);
+    const maxK = Math.max(...Object.values(katSay));
+    $('#kontenjanNot').textContent = `${P.length} proje × ${MAX_EKIP} öğrenci = ${toplam} öğrenci. Hepsini yürütmek için yaklaşık şu dağılımda öğrenci gerekir:`;
+    $('#katBars').innerHTML = Object.entries(katSay).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<div class="barrow"><span class="kat" style="--k:var(--k${k})">${esc(KAT[k].ad)}</span><div class="bartrack"><div class="barfill" style="width:${n / maxK * 100}%;background:var(--k${k})"></div></div><span class="n">${n}</span></div>`).join('');
+
+    const dimTop = DIMS.map(d => ({ d, n: P.reduce((s, p) => s + (p.req[d.k] || 0), 0), cok: P.filter(p => p.req[d.k] >= 3).length })).sort((a, b) => b.n - a.n);
+    const maxD = dimTop[0].n;
+    $('#skillBars').innerHTML = dimTop.map(x => `<div class="barrow" title="${x.cok} projede çok önemli"><span>${esc(x.d.ad)}</span><div class="bartrack"><div class="barfill" style="width:${x.n / maxD * 100}%"></div></div><span class="n">${x.n}</span></div>`).join('');
+
+    $('#heat').innerHTML = `<thead><tr><th>Proje</th>${DIMS.map(d => `<th class="rot" title="${esc(d.ad)}">${esc(d.kisa)}</th>`).join('')}</tr></thead><tbody>${P.map(p => `<tr data-open="${p.id}" style="cursor:pointer"><td><b>${esc(p.kod)}</b></td>${DIMS.map(d => { const v = p.req[d.k] || 0; return `<td class="h h${v}" title="${esc(d.ad)}: ${v}/3">${v || '·'}</td>`; }).join('')}</tr>`).join('')}</tbody>`;
+
+    $('#ekipTablo').innerHTML = `<thead><tr><th>Proje</th><th>1. öğrenci</th><th>2. öğrenci</th><th>Sınıf</th><th>Zorluk</th><th>Aranan özellik</th></tr></thead><tbody>${P.map(p => `<tr><td><b>${esc(p.kod)}</b><br><span class="small muted">${esc(p.alan)}</span></td>${p.roller.map(r => `<td><span class="kat" style="--k:var(--k${r.kat})">${esc(KAT[r.kat].ad)}</span><br>${esc(r.ad)}</td>`).join('')}<td>${esc(p.sinif.replace(' sınıf', ''))}</td><td>${esc(ZORLUK[p.zorluk])}</td><td class="small">${esc(p.kisilik[0])}</td></tr>`).join('')}</tbody>`;
+  }
+
+  /* ---------- Öğrenci formu ---------- */
+  function renderSkillsForm(vals){
+    $('#skillsForm').innerHTML = DIMS.map(d => `<label><span>${esc(d.ad)}</span><select data-skill="${d.k}">${SEVIYE.map((s, i) => `<option value="${i}" ${(vals ? vals[d.k] : 0) === i ? 'selected' : ''}>${i} · ${s}</option>`).join('')}</select></label>`).join('');
+  }
+  function formSifirla(){ $('#ogrForm').reset(); $('#ogrId').value = ''; $('#ogrSinif').value = '11'; renderSkillsForm(); $('#formBaslik').textContent = 'Öğrenci ekle'; $('#ogrKaydet').textContent = 'Öğrenciyi kaydet'; $('#ogrIptal').hidden = true; }
+  $('#ogrIptal').addEventListener('click', formSifirla);
+  $('#ogrForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const ad = $('#ogrAd').value.trim(); if (!ad) return;
+    const beceri = {}; document.querySelectorAll('[data-skill]').forEach(s => beceri[s.dataset.skill] = +s.value);
+    const id = $('#ogrId').value;
+    if (id){ const o = DB.ogrenciler.find(x => x.id === id); Object.assign(o, { ad, sinif: $('#ogrSinif').value, not: $('#ogrNot').value.trim(), beceri }); toast(ad + ' güncellendi'); }
+    else { DB.ogrenciler.push({ id: 'o' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ad, sinif: $('#ogrSinif').value, not: $('#ogrNot').value.trim(), beceri, eklendi: new Date().toISOString() }); toast(ad + ' eklendi'); }
+    save(); formSifirla(); renderAll();
+  });
+
+  function duzenle(id){
+    const o = DB.ogrenciler.find(x => x.id === id); if (!o) return;
+    $('#ogrId').value = o.id; $('#ogrAd').value = o.ad; $('#ogrSinif').value = o.sinif; $('#ogrNot').value = o.not || '';
+    renderSkillsForm(o.beceri); $('#formBaslik').textContent = o.ad + ' – düzenle'; $('#ogrKaydet').textContent = 'Değişiklikleri kaydet'; $('#ogrIptal').hidden = false;
+    $('#ogrForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function sil(id){
+    const o = DB.ogrenciler.find(x => x.id === id); if (!o) return;
+    if (!confirm(o.ad + ' ve bu öğrencinin proje atamaları silinsin mi?')) return;
+    DB.ogrenciler = DB.ogrenciler.filter(x => x.id !== id); DB.atamalar = DB.atamalar.filter(a => a.ogrenci !== id); save(); renderAll(); toast('Silindi');
+  }
+
+  /* ---------- Öğrenci listesi ---------- */
+  function oneriler(o){
+    return P.map(p => {
+      const mevcut = ekipBeceri(p.id, o.id); const dolu = ekip(p.id).filter(x => x.o.id !== o.id).length >= MAX_EKIP;
+      const takim = uyum(birlestir(mevcut, o.beceri), p.req);
+      return { p, kendi: uyum(o.beceri, p.req), takim, dolu, rol: enIyiRol(p, o.beceri, ekip(p.id).filter(x => x.o.id !== o.id).map(x => x.a.rol)) };
+    }).filter(x => !x.dolu).sort((a, b) => b.takim - a.takim || b.kendi - a.kendi);
+  }
+  function renderOgrListe(){
+    $('#ogrSayi').textContent = DB.ogrenciler.length ? DB.ogrenciler.length + ' öğrenci' : '';
+    if (!DB.ogrenciler.length){ $('#ogrListe').innerHTML = '<div class="empty">Henüz öğrenci yok. Yukarıdaki formdan öğrenci ekleyince, her öğrenci için en uygun 3 proje burada hesaplanır.</div>'; return; }
+    $('#ogrListe').innerHTML = DB.ogrenciler.map(o => {
+      const at = ogrAtama(o.id).map(a => byId(a.proje)).filter(Boolean);
+      const top = oneriler(o).slice(0, 3);
+      const guclu = DIMS.filter(d => (o.beceri[d.k] || 0) >= 2).map(d => d.kisa);
+      return `<div class="item">
+        <div class="item-head"><div><b>${esc(o.ad)}</b> <span class="muted small">· ${esc(o.sinif)}. sınıf</span>${at.length ? ` <span class="badge ok">${esc(at.map(p => p.kod).join(', '))}</span>` : ''}<div class="small muted">${guclu.length ? 'Güçlü: ' + esc(guclu.join(', ')) : 'Beceri girilmemiş'}${o.not ? ' · ' + esc(o.not) : ''}</div></div>
+        <div class="row"><button class="btn small" data-duzenle="${o.id}">Düzenle</button><button class="btn small danger" data-sil="${o.id}">Sil</button></div></div>
+        <div class="match">${top.map(x => `<div class="m"><span class="t"><b>${esc(x.p.kod)}</b> <span class="muted">→ ${esc(x.rol.ad)}</span></span><span class="pct">%${pct(x.takim)}</span><div class="meter"><i style="width:${pct(x.takim)}%"></i></div></div>`).join('')}</div>
+        <div class="row" style="margin-top:8px">${top.slice(0, 3).map(x => `<button class="btn small" data-hizli="${o.id}|${x.p.id}|${esc(x.rol.ad)}">${esc(x.p.kod)} projesine ata</button>`).join('')}</div>
+      </div>`;
+    }).join('');
+  }
+  $('#ogrListe').addEventListener('click', e => {
+    const d = e.target.closest('[data-duzenle]'); if (d) return duzenle(d.dataset.duzenle);
+    const s = e.target.closest('[data-sil]'); if (s) return sil(s.dataset.sil);
+    const h = e.target.closest('[data-hizli]'); if (h){ const [oid, pid, rol] = h.dataset.hizli.split('|'); ata(oid, pid, rol); }
+  });
+
+  /* ---------- Atama ---------- */
+  function ata(oid, pid, rol){
+    const o = DB.ogrenciler.find(x => x.id === oid); const p = byId(pid); if (!o || !p) return;
+    if (DB.atamalar.some(a => a.ogrenci === oid && a.proje === pid)){ toast(o.ad + ' zaten bu projede'); return; }
+    if (ekip(pid).length >= MAX_EKIP){ toast(p.kod + ' ekibi dolu (en fazla 2 öğrenci)'); return; }
+    const diger = ogrAtama(oid).map(a => byId(a.proje)).filter(Boolean);
+    if (diger.length && !confirm(`${o.ad} zaten ${diger.map(x => x.kod).join(', ')} projesinde. 2204-A’da bir öğrenci aynı dönemde genellikle tek projede yer alır. Yine de eklensin mi?`)) return;
+    DB.atamalar.push({ ogrenci: oid, proje: pid, rol, tarih: new Date().toISOString() }); save(); renderAll(); toast(`${o.ad} → ${p.kod} kaydedildi`);
+  }
+  function renderAtamaForm(){
+    const selO = $('#atOgr').value, selP = $('#atProje').value || P[0].id;
+    $('#atOgr').innerHTML = DB.ogrenciler.length ? DB.ogrenciler.map(o => `<option value="${o.id}">${esc(o.ad)} (${esc(o.sinif)}. sınıf)</option>`).join('') : '<option value="">Önce öğrenci ekleyin</option>';
+    if (selO && DB.ogrenciler.some(o => o.id === selO)) $('#atOgr').value = selO;
+    $('#atProje').innerHTML = P.map(p => `<option value="${p.id}">${esc(p.kod)} – ${esc(p.ad)} (${ekip(p.id).length}/${MAX_EKIP})</option>`).join('');
+    $('#atProje').value = selP;
+    const p = byId($('#atProje').value);
+    const o = DB.ogrenciler.find(x => x.id === $('#atOgr').value);
+    const alinmis = ekip(p.id).map(x => x.a.rol);
+    const oner = o ? enIyiRol(p, o.beceri, alinmis) : null;
+    $('#atRol').innerHTML = p.roller.map(r => `<option ${oner && oner.ad === r.ad ? 'selected' : ''}>${esc(r.ad)}</option>`).join('') + '<option>Ortak / diğer</option>';
+    if (o){
+      const t = uyum(birlestir(ekipBeceri(p.id, o.id), o.beceri), p.req);
+      $('#atOneri').innerHTML = `Takım uyumu: <b>%${pct(t)}</b> · Kendi uyumu: %${pct(uyum(o.beceri, p.req))} · Önerilen rol: <b>${esc(oner.ad)}</b>`;
+    } else $('#atOneri').textContent = '';
+    $('#atBtn').disabled = !o;
+    renderAdaylar();
+  }
+  $('#atOgr').addEventListener('change', renderAtamaForm);
+  $('#atProje').addEventListener('change', renderAtamaForm);
+  $('#atBtn').addEventListener('click', () => ata($('#atOgr').value, $('#atProje').value, $('#atRol').value));
+
+  function renderAdaylar(){
+    const p = byId($('#atProje').value); const mevcut = ekipBeceri(p.id); const icinde = new Set(ekip(p.id).map(x => x.o.id));
+    const alinmis = ekip(p.id).map(x => x.a.rol);
+    const c = DB.ogrenciler.filter(o => !icinde.has(o.id)).map(o => ({ o, t: uyum(birlestir(mevcut, o.beceri), p.req), rol: enIyiRol(p, o.beceri, alinmis), baska: ogrAtama(o.id).length })).sort((a, b) => (a.baska - b.baska) || (b.t - a.t)).slice(0, 5);
+    if (!DB.ogrenciler.length){ $('#adaylar').innerHTML = '<div class="empty">Öğrenci ekledikçe burada sıralanır.</div>'; return; }
+    if (!c.length){ $('#adaylar').innerHTML = '<div class="empty">Tüm öğrenciler bu projede.</div>'; return; }
+    $('#adaylar').innerHTML = c.map(x => `<div class="m"><span class="t"><b>${esc(x.o.ad)}</b> <span class="muted">→ ${esc(x.rol.ad)}${x.baska ? ' · başka projede' : ''}</span></span><span class="pct">%${pct(x.t)}</span><div class="meter"><i style="width:${pct(x.t)}%"></i></div></div>`).join('');
+  }
+
+  /* ---------- Ekip panosu ---------- */
+  function renderBoard(){
+    const dolu = P.filter(p => ekip(p.id).length).length;
+    $('#ekipOzet').textContent = DB.atamalar.length ? `${dolu} projede ekip var · ${DB.atamalar.length} atama · ${P.length - dolu} proje öğrenci bekliyor.` : 'Henüz atama yapılmadı.';
+    $('#board').innerHTML = P.map(p => {
+      const ek = ekip(p.id); const t = ek.length ? uyum(ek.reduce((a, x) => birlestir(a, x.o.beceri), bos()), p.req) : 0;
+      const slots = [];
+      const acik = p.roller.filter(r => !ek.some(e => e.a.rol === r.ad));
+      let j = 0;
+      for (let i = 0; i < MAX_EKIP; i++){
+        const x = ek[i];
+        slots.push(x ? `<div class="member"><span><b>${esc(x.o.ad)}</b> · ${esc(x.o.sinif)}. sınıf<small>${esc(x.a.rol)}</small></span><button class="btn small danger" data-cikar="${x.o.id}|${p.id}" aria-label="Çıkar">Çıkar</button></div>`
+                     : `<div class="member empty-slot">Boş · ${esc((acik[j++] || { ad: 'Ortak rol' }).ad)}</div>`);
+      }
+      return `<div class="bcard"><div class="item-head"><span><b>${esc(p.kod)}</b><br><span class="small muted">${esc(p.alan)}</span></span>${ek.length ? `<span class="pct" title="Ekibin projenin beceri ihtiyacını karşılama oranı">%${pct(t)}</span>` : ''}</div>${ek.length ? `<div class="meter"><i style="width:${pct(t)}%"></i></div>` : ''}${slots.join('')}</div>`;
+    }).join('');
+  }
+  $('#board').addEventListener('click', e => {
+    const b = e.target.closest('[data-cikar]'); if (!b) return;
+    const [oid, pid] = b.dataset.cikar.split('|');
+    DB.atamalar = DB.atamalar.filter(a => !(a.ogrenci === oid && a.proje === pid)); save(); renderAll(); toast('Ekipten çıkarıldı');
+  });
+
+  /* ---------- Dışa / içe aktarma ---------- */
+  function indir(ad, icerik, tip){ const b = new Blob([icerik], { type: tip }); const u = URL.createObjectURL(b); const a = document.createElement('a'); a.href = u; a.download = ad; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); }
+  const tarih = () => new Date().toISOString().slice(0, 10);
+  $('#csvBtn').addEventListener('click', () => {
+    const satir = [['Proje Kodu', 'Proje Adı', 'Ana Alan', 'Öğrenci', 'Sınıf', 'Rol', 'Uyum %', 'Kayıt Tarihi']];
+    P.forEach(p => { const ek = ekip(p.id); if (!ek.length) satir.push([p.kod, p.ad, p.alan, '', '', '', '', '']); ek.forEach(x => satir.push([p.kod, p.ad, p.alan, x.o.ad, x.o.sinif, x.a.rol, pct(uyum(x.o.beceri, p.req)), (x.a.tarih || '').slice(0, 10)])); });
+    const csv = '﻿' + satir.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(';')).join('\r\n');
+    indir(`2204A_ekipler_${tarih()}.csv`, csv, 'text/csv;charset=utf-8');
+  });
+  $('#jsonBtn').addEventListener('click', () => indir(`2204A_yedek_${tarih()}.json`, JSON.stringify({ surum: 1, tarih: new Date().toISOString(), ...DB }, null, 2), 'application/json'));
+  $('#jsonIn').addEventListener('change', async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try {
+      const d = JSON.parse(await f.text());
+      if (!Array.isArray(d.ogrenciler)) throw new Error('biçim');
+      if (DB.ogrenciler.length && !confirm('Mevcut kayıtlar yedektekilerle değiştirilsin mi?')) return;
+      DB = { ogrenciler: d.ogrenciler, atamalar: Array.isArray(d.atamalar) ? d.atamalar : [] }; save(); renderAll(); toast('Yedek yüklendi');
+    } catch(err){ toast('Dosya okunamadı: geçerli bir yedek değil'); }
+    e.target.value = '';
+  });
+  $('#temizleBtn').addEventListener('click', () => { if (!DB.ogrenciler.length && !DB.atamalar.length) return; if (confirm('Tüm öğrenci ve atama kayıtları bu tarayıcıdan silinsin mi? Bu işlem geri alınamaz.')){ DB = { ogrenciler: [], atamalar: [] }; save(); renderAll(); toast('Tüm kayıtlar silindi'); } });
+
+  /* ---------- Sekmeler ---------- */
+  function showTab(t){
+    document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
+    ['projeler', 'ihtiyac', 'kayit'].forEach(x => $('#tab-' + x).hidden = x !== t);
+    if (location.hash !== '#' + t) history.replaceState(null, '', '#' + t);
+  }
+  document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+
+  function renderAll(){ renderStats(); renderProjeler(); renderOgrListe(); renderAtamaForm(); renderBoard(); }
+  renderFiltre(); renderSkillsForm(); renderIhtiyac(); renderAll();
+  const h = location.hash.slice(1); if (['projeler', 'ihtiyac', 'kayit'].includes(h)) showTab(h);
+})();
+</script>
+</body>
+</html>
